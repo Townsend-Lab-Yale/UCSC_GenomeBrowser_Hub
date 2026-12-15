@@ -17,6 +17,7 @@ It also includes a minimal reproducible **BRCA** workflow in `scripts/` for:
 | `scripts/02_run_brca_ces_analysis.R` | Recreates the BRCA `cesa` object |
 | `scripts/03_build_bed_tracks.R` | Builds the BRCA BED outputs from recurrent CES results |
 | `scripts/04_bed_to_bigbed.sh` | Converts BED to bigBed with UCSC `bedToBigBed` |
+| `scripts/06_add_ci_to_tracks.py` | Adds the 95% confidence interval of gamma (from `results/`) to the hub bigBed files |
 | `scripts/tcga_ces.as` | autoSql schema of the hub bigBed files |
 
 ## Required local inputs
@@ -41,9 +42,10 @@ Rscript scripts/03_build_bed_tracks.R
 Each cohort track contains recurrent variants only (carried by at least 2 TCGA patients of the cohort).
 The autoSql schema of the track files is in `scripts/tcga_ces.as`.
 
-Track columns: chrom, chromStart, chromEnd, name, score, gamma, n_patients, consequence.
+Track columns: chrom, chromStart, chromEnd, name, score, gamma, n_patients, consequence, ci_low, ci_high.
 `score` is the transformed score s = 10*log10(gamma), rounded; bigBed requires 0-1000, so negative values would be
-stored as 0 (no variant has gamma <= 1). `gamma` is the cancer effect size estimated by cancereffectsizeR.
+stored as 0 (no variant has gamma <= 1). `gamma` is the cancer effect size estimated by cancereffectsizeR, and `ci_low` and `ci_high` are the bounds of its
+95% confidence interval (the `ci_low_95` and `ci_high_95` columns of the results tables); all three are shown on mouse-over.
 
 ## Results tables
 
