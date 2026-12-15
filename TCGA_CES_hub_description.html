@@ -21,8 +21,8 @@
   </p>
   <p>
     <strong>You do not need to back-transform anything.</strong> Hovering over a variant shows its consequence, the cancer effect size
-    <em>&gamma;</em>, the transformed score <em>s</em> (labeled with an asterisk so it is not mistaken for <em>&gamma;</em>), and the number of
-    TCGA patients carrying the variant. Example from the breast cancer track: <em>TP53_R175H (missense) | cancer effect size gamma = 13,676 |
+    <em>&gamma;</em> with its 95% confidence interval, the transformed score <em>s</em> (labeled with an asterisk so it is not mistaken for <em>&gamma;</em>), and the number of
+    TCGA patients carrying the variant. Example from the breast cancer track: <em>TP53_R175H (missense) | cancer effect size gamma = 13,676 (95% CI 8,412 to 20,781) |
     transformed score* = 41 | TCGA patients with variant: 19 | *transformed score s = 10*log10(gamma), not gamma</em>.
   </p>
   <p>
@@ -156,6 +156,8 @@
     <li><strong>gamma</strong> &ndash; Cancer effect size <em>&gamma;</em> as estimated by cancereffectsizeR (whole number for <em>&gamma;</em>&nbsp;&ge;&nbsp;100)</li>
     <li><strong>n_patients</strong> &ndash; Number of TCGA patients in the cohort carrying the variant</li>
     <li><strong>consequence</strong> &ndash; missense, silent, nonsense, stop_lost or noncoding</li>
+    <li><strong>ci_low</strong> &ndash; Lower bound of the 95% confidence interval of <em>&gamma;</em> estimated by cancereffectsizeR</li>
+    <li><strong>ci_high</strong> &ndash; Upper bound of the 95% confidence interval of <em>&gamma;</em> estimated by cancereffectsizeR</li>
   </ul>
 
   <h3>Methods</h3>
